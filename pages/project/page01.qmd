@@ -1,83 +1,245 @@
 ---
-title: "This is the pages/project/page01.qmd title"
+title: "National Park Visitation, 1980–2025"
+author: "Paige Morgan"
 ---
 
-This is a Quarto website.
-
-## This is a header
-
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
-
-along with full URL links <https://quarto.org/docs/websites> or  labelled [Claremont McKenna College](https://cmc.edu) links.
-
-
-### And a code block 
-
-```{r, loading-libraries-and-functions}
-#| message: false
-#| warning: false
+```{r}
 #| include: false
 
-# libraries
+library(tidyverse)
 library(here)
-library(ggplot2) 
-library(dplyr) 
-source(here::here("pages", "project", "src", "functions", "save_plot_as_png.R"))
-```
 
+source(
+  here(
+    "pages",
+    "project",
+    "src",
+    "data",
+    "data_cleaning.R"
+  )
+)
 
-```{r, getting-data}
-#| message: false
-#| warning: false
-#| include: false
-
-# call script to read clean/wrangle and write data for later use 
-source(here::here("pages", "project", "src", "data", "data_cleaning.R"))
-
-# read data
-mtcars <- readRDS(here::here("pages", "project", "data", "mtcars.Rds"))
-```
-
-
-```{r, plot-mpg-by-wt-for-cyl}
-#| echo: false
-#| message: false
-#| warning: false
-
-# create plot
-# recommendation: always save plots as png so that you have an easily accessible
-# plot file available for other purpose (slide, sharing, etc.); extracting plots
-# from a webpage manually is more difficult 
-# then embed the png into the webpage 
-#
-p <- 
-  mtcars |>
-  # get only 6 cylinder cars
-  filter(cyl %in% 4:6) |>
-  ggplot(mapping = aes(x = wt, y = mpg)) +
-  geom_point()
-```
-
-<!-- SAVE PLOT AS PNG -->
-
-```{r, saveplot}
-#| message: false
-#| warning: false
-#| include: false
-
-# save the plot as a .png file using the save_plot_as_png()
-save_plot_as_png(
-  plot = p,
-  file_name = "mpg-by-wt-for-cyl.png"
+park_data <- readRDS(
+  here(
+    "pages",
+    "project",
+    "data",
+    "cleaned",
+    "nps_visits_clean.Rds"
+  )
 )
 ```
 
-## Plot Header
+## Exploring Visitation Across the National Park Service
 
-![](/pages/project/figs/mpg-by-wt-for-cyl.png){width=80% fig-alt="This is alt-text for describing the plot for screen readers ..."}
+The National Park Service includes many different types of sites across the United States. These include national parks, historic sites, monuments, recreation areas, and more. This project looks at National Park Service visitor data from 1980 to 2025 to see how visitation has changed over time and how it differs across parks, regions, and park types
 
+I first look at overall visitation over time. Then I look more closely at which parks, regions, and types of sites receive the most visitors
+
+
+## How Has National Park Visitation Changed Over Time?
+
+```{r}
+#| include: false
+
+annual_visits <- park_data |>
+  group_by(year) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  )
+
+annual_visits_plot <- annual_visits |>
+  ggplot(
+    mapping = aes(
+      x = year,
+      y = total_recreation_visits
+    )
+  ) +
+  geom_line(
+    linewidth = 1
+  ) +
+  labs(
+    title = "Total National Park Service Recreation Visits, 1980–2025",
+    x = "Year",
+    y = "Recreation Visits"
+  )
+
+ggsave(
+  filename = here(
+    "pages",
+    "project",
+    "figs",
+    "annual_visits.png"
+  ),
+  plot = annual_visits_plot,
+  width = 9,
+  height = 5
+)
+```
+![](/pages/project/figs/annual_visits.png){width="100%" fig-alt="Line chart showing total annual recreation visits across National Park Service units from 1980 through 2025."}
+
+This graph shows total recreation visits across the National Park Service for each year. It gives an overall picture of how visitation has changed from 1980 to 2025
+
+
+## Which Parks Receive the Most Visitors?
+
+```{r}
+#| include: false
+
+park_visits_2025 <- park_data |>
+  filter(year == 2025) |>
+  group_by(park) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  ) |>
+  arrange(desc(total_recreation_visits))
+
+top_parks_2025 <- park_visits_2025 |>
+  slice_head(n = 10)
+
+top_parks_plot <- top_parks_2025 |>
+  ggplot(
+    mapping = aes(
+      x = reorder(
+        park,
+        total_recreation_visits
+      ),
+      y = total_recreation_visits
+    )
+  ) +
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "10 Most Visited NPS Units in 2025",
+    x = "Park",
+    y = "Recreation Visits"
+  )
+
+ggsave(
+  filename = here(
+    "pages",
+    "project",
+    "figs",
+    "top_parks_2025.png"
+  ),
+  plot = top_parks_plot,
+  width = 9,
+  height = 6
+)
+```
+![](/pages/project/figs/top_parks_2025.png){width="100%" fig-alt="Horizontal bar chart ranking the ten National Park Service units with the highest recreation visitation in 2025."}
+
+This graph shows the 10 most visited National Park Service sites in 2025. It helps show which individual parks and sites receive the most visitors compared with others
+
+
+## How Does Visitation Differ Across Regions?
+
+```{r}
+#| include: false
+
+regional_visits_2025 <- park_data |>
+  filter(year == 2025) |>
+  group_by(region) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  ) |>
+  arrange(total_recreation_visits)
+
+regional_visits_plot <- regional_visits_2025 |>
+  ggplot(
+    mapping = aes(
+      x = total_recreation_visits,
+      y = reorder(
+        region,
+        total_recreation_visits
+      )
+    )
+  ) +
+  geom_point(
+    size = 3
+  ) +
+  labs(
+    title = "Recreation Visitation by NPS Region in 2025",
+    x = "Recreation Visits",
+    y = "Region"
+  )
+
+ggsave(
+  filename = here(
+    "pages",
+    "project",
+    "figs",
+    "regional_visits_2025.png"
+  ),
+  plot = regional_visits_plot,
+  width = 9,
+  height = 5
+)
+```
+![](/pages/project/figs/regional_visits_2025.png){width="100%" fig-alt="Dot plot comparing total recreation visits across National Park Service regions in 2025."}
+
+This graph compares recreation visits across National Park Service regions in 2025. It shows how visitation is spread across different parts of the country
+
+
+## How Does Visitation Differ Across Types of NPS Sites?
+
+```{r}
+#| include: false
+
+park_type_visits_2025 <- park_data |>
+  filter(year == 2025) |>
+  group_by(park_type) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  ) |>
+  arrange(total_recreation_visits)
+
+park_type_visits_plot <- park_type_visits_2025 |>
+  ggplot(
+    mapping = aes(
+      x = total_recreation_visits,
+      y = reorder(
+        park_type,
+        total_recreation_visits
+      )
+    )
+  ) +
+  geom_point(
+    size = 3
+  ) +
+  labs(
+    title = "Recreation Visitation by NPS Unit Type in 2025",
+    x = "Recreation Visits",
+    y = "Park Type"
+  )
+
+ggsave(
+  filename = here(
+    "pages",
+    "project",
+    "figs",
+    "park_type_visits_2025.png"
+  ),
+  plot = park_type_visits_plot,
+  width = 9,
+  height = 6
+)
+```
+![](/pages/project/figs/park_type_visits_2025.png){width="100%" fig-alt="Dot plot comparing total recreation visits across different National Park Service unit types in 2025."}
+
+The National Park Service includes more than just national parks. This graph compares visitation across different types of National Park Service sites in 2025
+
+## Next Steps
 

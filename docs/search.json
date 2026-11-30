@@ -2,23 +2,51 @@
   {
     "objectID": "pages/project/page01.html",
     "href": "pages/project/page01.html",
-    "title": "This is the pages/project/page01.qmd title",
+    "title": "National Park Visitation, 1980–2025",
     "section": "",
-    "text": "This is a Quarto website."
+    "text": "The National Park Service includes many different types of sites across the United States. These include national parks, historic sites, monuments, recreation areas, and more. This project looks at National Park Service visitor data from 1980 to 2025 to see how visitation has changed over time and how it differs across parks, regions, and park types\nI first look at overall visitation over time. Then I look more closely at which parks, regions, and types of sites receive the most visitors"
   },
   {
-    "objectID": "pages/project/page01.html#this-is-a-header",
-    "href": "pages/project/page01.html#this-is-a-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\nalong with full URL links https://quarto.org/docs/websites or labelled Claremont McKenna College links.\n\n\nAnd a code block"
+    "objectID": "pages/project/page01.html#exploring-visitation-across-the-national-park-service",
+    "href": "pages/project/page01.html#exploring-visitation-across-the-national-park-service",
+    "title": "National Park Visitation, 1980–2025",
+    "section": "",
+    "text": "The National Park Service includes many different types of sites across the United States. These include national parks, historic sites, monuments, recreation areas, and more. This project looks at National Park Service visitor data from 1980 to 2025 to see how visitation has changed over time and how it differs across parks, regions, and park types\nI first look at overall visitation over time. Then I look more closely at which parks, regions, and types of sites receive the most visitors"
   },
   {
-    "objectID": "pages/project/page01.html#plot-header",
-    "href": "pages/project/page01.html#plot-header",
-    "title": "This is the pages/project/page01.qmd title",
-    "section": "Plot Header",
-    "text": "Plot Header"
+    "objectID": "pages/project/page01.html#how-has-national-park-visitation-changed-over-time",
+    "href": "pages/project/page01.html#how-has-national-park-visitation-changed-over-time",
+    "title": "National Park Visitation, 1980–2025",
+    "section": "How Has National Park Visitation Changed Over Time?",
+    "text": "How Has National Park Visitation Changed Over Time?\n\nThis graph shows total recreation visits across the National Park Service for each year. It gives an overall picture of how visitation has changed from 1980 to 2025"
+  },
+  {
+    "objectID": "pages/project/page01.html#which-parks-receive-the-most-visitors",
+    "href": "pages/project/page01.html#which-parks-receive-the-most-visitors",
+    "title": "National Park Visitation, 1980–2025",
+    "section": "Which Parks Receive the Most Visitors?",
+    "text": "Which Parks Receive the Most Visitors?\n\nThis graph shows the 10 most visited National Park Service sites in 2025. It helps show which individual parks and sites receive the most visitors compared with others"
+  },
+  {
+    "objectID": "pages/project/page01.html#how-does-visitation-differ-across-regions",
+    "href": "pages/project/page01.html#how-does-visitation-differ-across-regions",
+    "title": "National Park Visitation, 1980–2025",
+    "section": "How Does Visitation Differ Across Regions?",
+    "text": "How Does Visitation Differ Across Regions?\n\nThis graph compares recreation visits across National Park Service regions in 2025. It shows how visitation is spread across different parts of the country"
+  },
+  {
+    "objectID": "pages/project/page01.html#how-does-visitation-differ-across-types-of-nps-sites",
+    "href": "pages/project/page01.html#how-does-visitation-differ-across-types-of-nps-sites",
+    "title": "National Park Visitation, 1980–2025",
+    "section": "How Does Visitation Differ Across Types of NPS Sites?",
+    "text": "How Does Visitation Differ Across Types of NPS Sites?\n\nThe National Park Service includes more than just national parks. This graph compares visitation across different types of National Park Service sites in 2025"
+  },
+  {
+    "objectID": "pages/project/page01.html#next-steps",
+    "href": "pages/project/page01.html#next-steps",
+    "title": "National Park Visitation, 1980–2025",
+    "section": "Next Steps",
+    "text": "Next Steps"
   },
   {
     "objectID": "now.html",
@@ -37,21 +65,21 @@
   {
     "objectID": "index.html",
     "href": "index.html",
-    "title": "My Name",
+    "title": "Paige Morgan",
     "section": "",
     "text": "I am a … blah blah"
   },
   {
     "objectID": "index.html#education",
     "href": "index.html#education",
-    "title": "My Name",
+    "title": "Paige Morgan",
     "section": "Education",
     "text": "Education\nInstitution | City, State B.A in Degree | start - finish"
   },
   {
     "objectID": "index.html#experience",
     "href": "index.html#experience",
-    "title": "My Name",
+    "title": "Paige Morgan",
     "section": "Experience",
     "text": "Experience\nOrganization A | Title | start - finish\nOrganization b | Title | start - finish"
   },
@@ -72,42 +100,35 @@
   {
     "objectID": "pages/project/index.html",
     "href": "pages/project/index.html",
-    "title": "This is the pages/project/index page title",
+    "title": "National Park Visitation",
     "section": "",
-    "text": "This is a Quarto website."
-  },
-  {
-    "objectID": "pages/project/index.html#this-is-a-header",
-    "href": "pages/project/index.html#this-is-a-header",
-    "title": "This is the pages/project/index page title",
-    "section": "This is a header",
-    "text": "This is a header\nWith content …\n\nAnd a sub-header\nAnd more content …\n\n\nAnd a code block"
+    "text": "This is a Quarto website. This pages/project/index.qmd file could very well contain all of your plots and your entire data story if your goal is present such a story linearly. If so, you can remove teh content needed for the pages/page01.qmd file and adjust your _quarto.yml file to remove the Drop down tab from the navbar (left). If your story is linear, just be careful to arrange your headers, plots, and written content in the order they should appear."
   },
   {
     "objectID": "pages/project/index.html#plot-header",
     "href": "pages/project/index.html#plot-header",
-    "title": "This is the pages/project/index page title",
+    "title": "National Park Visitation",
     "section": "Plot Header",
     "text": "Plot Header\n\n\n\nCaption Text"
   },
   {
     "objectID": "pages/project/index.html#plot-explanation",
     "href": "pages/project/index.html#plot-explanation",
-    "title": "This is the pages/project/index page title",
+    "title": "National Park Visitation",
     "section": "Plot Explanation",
     "text": "Plot Explanation\nBlah, blah, blah …"
   },
   {
     "objectID": "pages/project/index.html#plot-header-1",
     "href": "pages/project/index.html#plot-header-1",
-    "title": "This is the pages/project/index page title",
+    "title": "National Park Visitation",
     "section": "Plot Header",
     "text": "Plot Header\n\n\n\nCaption Text"
   },
   {
     "objectID": "pages/project/index.html#plot-explanation-1",
     "href": "pages/project/index.html#plot-explanation-1",
-    "title": "This is the pages/project/index page title",
+    "title": "National Park Visitation",
     "section": "Plot Explanation",
     "text": "Plot Explanation\nBlah, blah, blah …"
   }
