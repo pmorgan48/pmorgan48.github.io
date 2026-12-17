@@ -1,34 +1,38 @@
 ---
-title: "My Name"       # the title of the index page
+title: "Paige Morgan"       # the title of the index page
 about:
   # template types
   #template: jolla
   template: trestles
   #template: broadside
   # image details
-  image: files/profile-pic.jpg
+  image: files/Headshot1.jpg
   image-width: 20em            # to adjust size
   image-shape: round           # to make round
   
   links:
     # add others
     - icon: linkedin
-      href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
-    - icon: twitter-x
-      href: https://x.com/CMCnews
+      href: https://www.linkedin.com/in/pmorgan7/
+    # icon: twitter-x
+    # href: https://x.com/CMCnews
 
 ---
 
-I am a ... blah blah
+I am a senior at Claremont McKenna College studying Economics with a Data Science sequence. I am interested in using data to understand business problems and make better decisions. Outside of class, I have worked in healthcare, data operations, and business development, and I am especially interested in the intersection of business, technology, and healthcare.
+
 
 ## Education
 
-Institution | City, State
-B.A in Degree | start - finish
+Claremont McKenna College | Claremont, CA
+B.A. in Economics with a Data Science Sequence | Class of 2027
+
 
 ## Experience
 
-Organization A | Title | start - finish
+Pfizer | Commercial Intern | Summer 2026
 
-Organization b | Title | start - finish
+Redica Systems | Data Operations Intern | 2024–2025
+
+Scientist Solutions | Business Development Intern | 2025
 

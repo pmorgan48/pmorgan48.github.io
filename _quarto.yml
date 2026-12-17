@@ -25,35 +25,21 @@ website:
   navbar:
     left: # left side of navbar
       - href: index.qmd               # index/home page
-        text: "My Name or Site Title" # home page title (instead of title:)
+        text: "Paige Morgan" # home page title (instead of title:)
       
       - href: now.qmd               # my now page
         text: Now                   # now page title
       
-      # optional about me; comment out it not desired
-      - href: about.qmd             # about page
-        text: About                 # about page title
-
-      # optional resume; comment out it not desired
-      - href: files/resume.pdf      # pdf file
-        text: Resume                 # resume page title
-        
       # pages without a dropdown
-      - text: "Project Title"            # page text
+      - text: "National Park Visitation"            # page text
         href: pages/project/index.qmd    # projects listing page
-        
-      # pages with a dropdown
-      - text: "Project Title w/DD"       # page text
-        menu: 
-          - pages/project/page01.qmd     # the first page
-      # - pages/othername.qmd    # the second page
 
 
     right: # right side of navbar 
       - icon: github
-        href: https://mygithub.com/
+        href: https://pmorgan48.github.io/?utm_so
       - icon: linkedin
-        href: https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all
+        href: https://www.linkedin.com/in/pmorgan7/
       - icon: twitter-x
         href: https://x.com/CMCnews
       - icon: bluesky
@@ -65,9 +51,9 @@ website:
 format:
   html:
     theme:
-      light: 
-        - cosmo                 # base theme 
-        - styles/custom.scss    # custom scss
-      #dark: 
-      #  - cosmo                 # base theme 
-      #  - styles/custom.scss    # Same file, uses [data-theme="dark"]
+      dark: 
+        - darkly                 # base theme 
+        - styles/custom.scss    # Same file, uses [data-theme="dark"]
+      light:
+        - cosmo
+        - styles/custom.scss

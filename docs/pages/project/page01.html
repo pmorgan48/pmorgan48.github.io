@@ -40,10 +40,12 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-15634bcf2e68342d4ad2dfa704d543f6.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-0a6b7249c26820e032cb0bd839ff02b1.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
 <script src="../../site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="../../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="../../site_libs/bootstrap/bootstrap-1eef4d9d98f063e6f10a0853f97cbca5.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-ece28bfc9b568d97bd40fbf47dceb8d2.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../../site_libs/bootstrap/bootstrap-dark-1b1bcf66b5a57df9bb424eb7e9d43861.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
 <script id="quarto-search-options" type="application/json">{
   "location": "navbar",
   "copy-button": false,
@@ -75,7 +77,167 @@ ul.task-list li input[type="checkbox"] {
 
 </head>
 
-<body class="nav-fixed quarto-light">
+<body class="nav-fixed quarto-dark"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = true;
+    const darkModeDefault = authorPrefersDark;
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -89,44 +251,25 @@ ul.task-list li input[type="checkbox"] {
             <ul class="navbar-nav navbar-nav-scroll me-auto">
   <li class="nav-item">
     <a class="nav-link" href="../../index.html"> 
-<span class="menu-text">My Name or Site Title</span></a>
+<span class="menu-text">Paige Morgan</span></a>
   </li>  
   <li class="nav-item">
     <a class="nav-link" href="../../now.html"> 
 <span class="menu-text">Now</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="../../about.html"> 
-<span class="menu-text">About</span></a>
-  </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="../../files/resume.pdf"> 
-<span class="menu-text">Resume</span></a>
-  </li>  
-  <li class="nav-item">
     <a class="nav-link" href="../../pages/project/index.html"> 
-<span class="menu-text">Project Title</span></a>
+<span class="menu-text">National Park Visitation</span></a>
   </li>  
-  <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-project-title-wdd" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Project Title w/DD</span>
-    </a>
-    <ul class="dropdown-menu" aria-labelledby="nav-menu-project-title-wdd">    
-        <li>
-    <a class="dropdown-item" href="../../pages/project/page01.html">
- <span class="dropdown-text">National Park Visitation, 1980–2025</span></a>
-  </li>  
-    </ul>
-  </li>
 </ul>
             <ul class="navbar-nav navbar-nav-scroll ms-auto">
   <li class="nav-item compact">
-    <a class="nav-link" href="https://mygithub.com/"> <i class="bi bi-github" role="img">
+    <a class="nav-link" href="https://pmorgan48.github.io/?utm_so"> <i class="bi bi-github" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
   <li class="nav-item compact">
-    <a class="nav-link" href="https://www.linkedin.com/school/claremont-mckenna-college/posts/?feedView=all"> <i class="bi bi-linkedin" role="img">
+    <a class="nav-link" href="https://www.linkedin.com/in/pmorgan7/"> <i class="bi bi-linkedin" role="img">
 </i> 
 <span class="menu-text"></span></a>
   </li>  
@@ -143,6 +286,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
           </div> <!-- /navcollapse -->
             <div class="quarto-navbar-tools">
+  <a href="" class="quarto-color-scheme-toggle quarto-navigation-tool  px-1" onclick="window.quartoToggleColorScheme(); return false;" title="Toggle dark mode"><i class="bi"></i></a>
 </div>
       </div> <!-- /container-fluid -->
     </nav>
@@ -154,6 +298,7 @@ ul.task-list li input[type="checkbox"] {
     
 <!-- main -->
 <main class="content column-page" id="quarto-document-content">
+
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
@@ -182,31 +327,105 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="exploring-visitation-across-the-national-park-service" class="level2">
 <h2 class="anchored" data-anchor-id="exploring-visitation-across-the-national-park-service">Exploring Visitation Across the National Park Service</h2>
-<p>The National Park Service includes many different types of sites across the United States. These include national parks, historic sites, monuments, recreation areas, and more. This project looks at National Park Service visitor data from 1980 to 2025 to see how visitation has changed over time and how it differs across parks, regions, and park types</p>
-<p>I first look at overall visitation over time. Then I look more closely at which parks, regions, and types of sites receive the most visitors</p>
+<p>The National Park Service includes many different types of sites across the United States, including national parks, historic sites, monuments, recreation areas, and more. This project uses NPS visitor data from 1980 to 2025 to explore how recreation visitation has changed over time and how it differs across sites, regions, and types of NPS locations. The goal is to get a broader picture of how people use the National Park Service instead of just focusing on the more well-known parks.</p>
+<p>I start by looking at overall visitation over time and which NPS sites receive the most visitors. I then look more closely at differences across regions and site types, seasonal patterns, recreation hours, and how visitation is distributed across individual sites. Looking at the data in several different ways helps show the larger patterns and differences that could be missed by just looking at overall totals.</p>
 </section>
 <section id="how-has-national-park-visitation-changed-over-time" class="level2">
 <h2 class="anchored" data-anchor-id="how-has-national-park-visitation-changed-over-time">How Has National Park Visitation Changed Over Time?</h2>
 <p><img src="../../pages/project/figs/annual_visits.png" class="img-fluid" style="width:100.0%" alt="Line chart showing total annual recreation visits across National Park Service units from 1980 through 2025."></p>
-<p>This graph shows total recreation visits across the National Park Service for each year. It gives an overall picture of how visitation has changed from 1980 to 2025</p>
+<p>This graph shows total recreation visits across the National Park Service from 1980 to 2025. Overall, visitation has gone up over time, but it doesn’t increase every single year. The biggest change is the large drop in 2020, which is then followed by visitation increasing again in the next few years. That drop could be related to major changes in travel and access to NPS sites during that time. Overall, the graph shows that NPS visitation has generally increased over time, even though there have been some periods of decline.</p>
+<p>Zacks and Tversky (1999) explain that line charts are especially useful for showing trends and changes over time. They argue that lines connect separate values, which makes increases, decreases, and slopes easier for people to notice. I used a line chart because I wanted the overall direction of visitation and the major changes in the pattern to be easy to follow.</p>
 </section>
-<section id="which-parks-receive-the-most-visitors" class="level2">
-<h2 class="anchored" data-anchor-id="which-parks-receive-the-most-visitors">Which Parks Receive the Most Visitors?</h2>
-<p><img src="../../pages/project/figs/top_parks_2025.png" class="img-fluid" style="width:100.0%" alt="Horizontal bar chart ranking the ten National Park Service units with the highest recreation visitation in 2025."></p>
-<p>This graph shows the 10 most visited National Park Service sites in 2025. It helps show which individual parks and sites receive the most visitors compared with others</p>
+<section id="which-nps-sites-receive-the-most-visitors" class="level2">
+<h2 class="anchored" data-anchor-id="which-nps-sites-receive-the-most-visitors">Which NPS Sites Receive the Most Visitors?</h2>
+<p><img src="../../pages/project/figs/most_visited_sites_2025.png" class="img-fluid" style="width:100.0%" alt="Horizontal bar chart showing National Park Service sites with at least eight million recreation visits in 2025."></p>
+<p>This graph shows the NPS sites that had at least 8 million recreation visits in 2025. Blue Ridge Parkway had the most visits, with Golden Gate National Recreation Area and Great Smoky Mountains National Park following after. One thing that stands out is that the busiest NPS sites aren’t all sites that are officially classified as national parks. Their high visitation could be related to things like location, accessibility, nearby population, or how easy they are to include in a trip. Overall, the graph shows that a small number of NPS locations have very high levels of visitation.</p>
+<p>Fygenson et al.&nbsp;(2024) show that the way bars are arranged can affect which message stands out to the viewer. Specifically, ordering bars by value makes ranking messages easier to notice rather than leaving the categories in a less meaningful order. I ordered the sites by visitation so the reader can immediately see which locations received the most visitors.</p>
 </section>
 <section id="how-does-visitation-differ-across-regions" class="level2">
 <h2 class="anchored" data-anchor-id="how-does-visitation-differ-across-regions">How Does Visitation Differ Across Regions?</h2>
 <p><img src="../../pages/project/figs/regional_visits_2025.png" class="img-fluid" style="width:100.0%" alt="Dot plot comparing total recreation visits across National Park Service regions in 2025."></p>
-<p>This graph compares recreation visits across National Park Service regions in 2025. It shows how visitation is spread across different parts of the country</p>
+<p>This graph compares total recreation visits across NPS regions in 2025. The Southeast had the most visits, while Alaska had the fewest by a large amount. Some of the regions in the middle are a lot closer together, so the differences aren’t equally large across every region. These patterns could be related to differences in the number or type of NPS sites in each region, in addition to things like population, tourism, and accessibility. Overall, visitation clearly isn’t spread evenly across NPS regions.</p>
+<p>Matlen et al.&nbsp;(2020) found that visual comparisons are easier and more accurate when the things being compared are directly aligned. Their main idea is that readers shouldn’t have to mentally move or rearrange values in order to compare them. I used points on the same horizontal scale so the regional totals are directly aligned and easier to compare.</p>
 </section>
-<section id="how-does-visitation-differ-across-types-of-nps-sites" class="level2">
-<h2 class="anchored" data-anchor-id="how-does-visitation-differ-across-types-of-nps-sites">How Does Visitation Differ Across Types of NPS Sites?</h2>
-<p><img src="../../pages/project/figs/park_type_visits_2025.png" class="img-fluid" style="width:100.0%" alt="Dot plot comparing total recreation visits across different National Park Service unit types in 2025."></p>
-<p>The National Park Service includes more than just national parks. This graph compares visitation across different types of National Park Service sites in 2025</p>
+<section id="how-does-visitation-vary-across-park-types" class="level2">
+<h2 class="anchored" data-anchor-id="how-does-visitation-vary-across-park-types">How Does Visitation Vary Across Park Types?</h2>
+<p><img src="../../pages/project/figs/park_type_visits_2025.png" class="img-fluid" style="width:100.0%" alt="Boxplots comparing the distribution of recreation visits across different types of National Park Service sites in 2025."></p>
+<p>This graph shows how recreation visitation varies across different types of NPS sites. Some site types have a wider range of visitation than others, and there are also several values that are unusually high. This shows that even sites in the same category can have very different numbers of visitors. Those differences could be related to the size, location, accessibility, or popularity of individual sites. Because of this variation, one average for each site type wouldn’t explain the whole story.</p>
+<p>McNutt et al.&nbsp;(2020) explain that visualizations can become misleading when aggregates and summary statistics hide important features of the underlying data. They specifically discuss how outliers and variation can have a large effect on aggregates and may change the reader’s conclusion from the data. I used boxplots so the reader can see the spread and unusual values within each site type instead of just seeing one average.</p>
 </section>
-<section id="next-steps" class="level2">
-<h2 class="anchored" data-anchor-id="next-steps">Next Steps</h2>
+<section id="when-do-people-visit-different-nps-regions" class="level2">
+<h2 class="anchored" data-anchor-id="when-do-people-visit-different-nps-regions">When Do People Visit Different NPS Regions?</h2>
+<p><img src="../../pages/project/figs/monthly_region_visits.png" class="img-fluid" style="width:100.0%" alt="Heatmap showing the monthly share of annual recreation visits across National Park Service regions in 2025."></p>
+<p>This graph shows how each region’s annual recreation visits are spread out across the months of 2025. Alaska shows the strongest seasonal pattern, with more of its visits happening during the summer. The Midwest, Intermountain, and Northeast also get busier during the summer, while other regions have visitation that’s more spread out over the year. These patterns could be related to things like weather, school breaks, daylight, or when certain places are easiest to visit. Overall, seasonal variation seems to matter more in some regions compared to others.</p>
+<p>Liu and Heer (2018) explain that the colormap used in a visualization can affect how easily people can tell numerical values apart. They focus on perceptually uniform color scales, where the color differences are designed to reflect differences in the data more clearly, and they also point out problems with less effective color schemes like rainbow scales. They found that viridis performed especially well for comparing “quantitative values”, while magma is another perceptually designed colormap that has similar goals. I chose magma because of its stronger light-to-dark contrast that made the seasonal patterns stand out more in this heatmap, though still following the general design ideas discussed in the reading. I used a continuous quantitative color scale so differences in monthly visitation shares are shown more visibly and the seasonal patterns are easier to compare.</p>
+</section>
+<section id="how-has-visitation-changed-across-nps-regions" class="level2">
+<h2 class="anchored" data-anchor-id="how-has-visitation-changed-across-nps-regions">How Has Visitation Changed Across NPS Regions?</h2>
+<p><img src="../../pages/project/figs/regional_trends.png" class="img-fluid" style="width:100.0%" alt="Faceted line charts showing annual recreation visitation across National Park Service regions from 1980 through 2025."></p>
+<p>This graph shows how recreation visitation has changed over time within each NPS region. The regions don’t all follow the exact same pattern, but the large drop around 2020 is seen across all of them. Some regions show clearer long-term growth, while others have more ups and downs over the years. These differences could reflect regional changes in tourism, accessibility, or other factors that affect where people choose to visit. Each panel has its own y-axis range, so the graph is more useful for looking at how visitation changes within each region rather than comparing the line heights across regions.</p>
+<p>Zacks and Tversky (1999) argue that line charts support trend-based messages because connected values make direction and slope easier to see. Their experiments found that people are more likely to describe line graphs in terms of things increasing, decreasing, rising, or falling. I used separate line charts for each region so the reader can follow each trend over time without having too many overlapping lines.</p>
+</section>
+<section id="are-more-visits-related-to-more-recreation-hours" class="level2">
+<h2 class="anchored" data-anchor-id="are-more-visits-related-to-more-recreation-hours">Are More Visits Related to More Recreation Hours?</h2>
+<p><img src="../../pages/project/figs/visits_recreation_hours.png" class="img-fluid" style="width:100.0%" alt="Scatterplot comparing total recreation hours and recreation visits for National Park Service sites in 2025."></p>
+<p>This graph compares recreation visits and recreation hours for NPS sites in 2025. In general, sites with more recreation hours also have more visits, so the two variables seem to be positively related. However, the relationship isn’t necessarily perfect, and several sites look pretty different from the main group. This could mean that visitors spend different amounts of time at different types of sites, even when the sites have a similar number of visits. The large cluster around the lower-left also shows that a lot od NPS sites have relatively low values for both measures.</p>
+<p>Heer and Bostock (2010) study how different visual encodings affect how accurately people can compare quantitative values. Their results support position on a common scale as an effective encoding, which performs better than less accurate encodings like length, angle, or area in many comparison tasks. A scatterplot works well here because recreation visits and recreation hours are represented by position, which makes the relationship between the two variables easier to notice.</p>
+</section>
+<section id="how-is-visitation-distributed-across-nps-sites" class="level2">
+<h2 class="anchored" data-anchor-id="how-is-visitation-distributed-across-nps-sites">How Is Visitation Distributed Across NPS Sites?</h2>
+<p><img src="../../pages/project/figs/visitation_distribution.png" class="img-fluid" style="width:100.0%" alt="Histogram showing the distribution of annual recreation visits across National Park Service sites in 2025."></p>
+<p>This graph shows how annual recreation visitation is distributed across NPS sites in 2025. Most NPS sites have lower levels of visitation, while only a few have extremely high numbers of visitors. This means that the busiest NPS sites are very different from what an average site looks like. Those differences could come from things like popularity, location, accessibility, or the type of experience a site offers. Overall, visitation is very uneven across the NPS system instead of being spread out evenly across sites.</p>
+<p>McNutt et al.&nbsp;(2020) argue that visualizations can give a misleading picture when important parts of the underlying distribution are hidden. They point out that extreme values and differences in variation can have a large effect on summary statistics and the conclusions people draw from them. I used a histogram so the full shape of the distribution is visible and the small number of extremely busy sites isn’t hidden inside one overall average.</p>
+</section>
+<section id="how-has-the-regional-share-of-nps-visitation-changed-since-2015" class="level2">
+<h2 class="anchored" data-anchor-id="how-has-the-regional-share-of-nps-visitation-changed-since-2015">How Has the Regional Share of NPS Visitation Changed Since 2015??</h2>
+<p><img src="../../pages/project/figs/regional_share.png" class="img-fluid" style="width:100.0%" alt="Stacked bar chart showing the share of National Park Service recreation visits by region from 2015 through 2025."></p>
+<p>This graph shows what percentage of total NPS recreation visits came from each region between 2015 and 2025. For most years, each region makes up a similar share of total NPS visitation, which suggests that these regional patterns stay relatively consistent over time. The year 2020 stands out because the share of visits across regions changes more noticeably than in the years before and after. One possible explanation is that regions could’ve been affected differently by changes in travel, park access, or visitor behavior during that period. After 2020, the shares move closer to the pattern that is seen in the other years.</p>
+<p>Fygenson et al.&nbsp;(2024) show that the arrangement of marks can make certain messages more obvious, including ranking, grouping, and part-to-whole relationships. They connect “partitioning” with “part-to-whole judgments”, which is why stacked bars work well when the goal is to show how separate groups make up one total. I used stacked percentages because I want the reader to focus on how each region contributes to total NPS visitation in each year.</p>
+</section>
+<section id="how-is-non-recreation-visitation-distributed-across-nps-sites" class="level2">
+<h2 class="anchored" data-anchor-id="how-is-non-recreation-visitation-distributed-across-nps-sites">How Is Non-Recreation Visitation Distributed Across NPS Sites?</h2>
+<p><img src="../../pages/project/figs/non_recreation_distribution.png" class="img-fluid" style="width:100.0%" alt="Histogram showing the distribution of annual non-recreation visits across National Park Service sites in 2025."></p>
+<p>This graph shows how non-recreation visitation is distributed across NPS sites in 2025. Most sites have very low levels of non-recreation visitation, while only a few sites have significantly higher values. This creates a long right tail in the distribution, which shows that a small number of NPS sites have much higher non-recreation visitation than the rest. One possible reason is that certain sites may have roads, transportation routes, local traffic, or other uses that have people come through without a recreation visit. Because of these very high values, one overall average probably wouldn’t describe a typical NPS site very well.</p>
+<p>McNutt et al.&nbsp;(2020) explain that relying too much on averages or other aggregates can hide outliers and important differences in the original data. Their larger argument is that viewers should be able to notice when a conclusion depends heavily on a small number of unusual observations. I used a histogram so the full distribution is visible and it’s clear that a few sites have much higher non-recreation visitation than most.</p>
+</section>
+<section id="summary" class="level2">
+<h2 class="anchored" data-anchor-id="summary">Summary</h2>
+<p>Overall, National Park Service visitation varies a lot depending on the site, region, and type of NPS location. Visitation has generally increased over time, although there are some very noticeable changes, such as the sharp drop around 2020. The regional graphs also show that different parts of the country don’t follow the exact same patterns.</p>
+<p>Looking at the data in different ways shows more than just which sites are the busiest. Some regions have stronger seasonal patterns than others, and visitation isn’t evenly spread out across individual NPS sites. A relatively small number of sites have extremely high levels of visitation, compared to most sites that have a lot less. Recreation visits and recreation hours also seem to be related, but the relationship isn’t the same for every site.</p>
+<p>Together, the visualizations show that there isn’t just one simple pattern that describes NPS visitation. Visitor activity changes depending on where a site is, what type of site it is, and when people visit. Looking at the data from several different perspectives gives a better picture of how people use National Park Service sites.</p>
+</section>
+<section id="course-code-connections" class="level2">
+<h2 class="anchored" data-anchor-id="course-code-connections">Course Code Connections</h2>
+<p>The code in this project mostly builds off of the same R and ggplot2 techniques we used in class exercises, activities, and lecture examples.</p>
+<ul>
+<li>Plot 1: Overall visitation over time — Uses the basic ggplot2 layering structure from class; uses continuous-scale formatting from Exercise 05.</li>
+<li>Plot 2: Most visited NPS sites — Uses <code>geom_col()</code>, <code>coord_flip()</code>, and scale formatting from Exercise 05; uses <code>mutate()</code> with <code>forcats::fct_reorder()</code> to order the sites, which follows the factor-ordering example from Exercise 06.</li>
+<li>Plot 3: Visitation by region — Uses <code>geom_point()</code> and <code>forcats::fct_reorder()</code> based on the point-plot and ordering examples from Exercise 06.</li>
+<li>Plot 4: Visitation by NPS site type — Uses <code>geom_boxplot()</code> based on the class activity where we looked at distributions and outliers.</li>
+<li>Plot 5: Monthly visitation by region — Uses <code>geom_tile()</code> and <code>scale_fill_viridis_c()</code> based on the heatmap and colormap examples from class.</li>
+<li>Plot 6: Regional visitation over time — Uses <code>geom_line()</code> and <code>facet_wrap()</code> based on the faceting work from Exercise 04.</li>
+<li>Plot 7: Recreation visits and recreation hours — Uses <code>geom_point()</code>, point size, and <code>alpha</code> based on the scatterplot and overplotting work from Exercise 04.</li>
+<li>Plot 8: Distribution of recreation visitation — Uses <code>geom_histogram()</code> based on the distribution activity we did in class.</li>
+<li>Plot 9: Regional share of visitation — Uses stacked bars and percentages based on the part-to-whole work from Exercise 05 and the stacked-bar activity from class.</li>
+<li>Plot 10: Distribution of non-recreation visitation — Uses <code>geom_histogram()</code> based on the same distribution activity from class.</li>
+<li>Other: I used the <code>save_plot_as_png()</code> helper function from our class exercises to save the figures for the website.</li>
+</ul>
+</section>
+<section id="references" class="level2">
+<h2 class="anchored" data-anchor-id="references">References</h2>
+<p>Fygenson, R., Franconeri, S., &amp; Bertini, E. (2024). <em>The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts</em>. IEEE Transactions on Visualization and Computer Graphics. https://doi.org/10.1109/TVCG.2023.3326590</p>
+<p>Heer, J., &amp; Bostock, M. (2010). <em>Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design</em>. CHI 2010.</p>
+<p>Liu, Y., &amp; Heer, J. (2018). <em>Somewhere over the rainbow: An empirical assessment of quantitative colormaps</em>. CHI 2018. https://doi.org/10.1145/3173574.3174172</p>
+<p>Matlen, B. J., Gentner, D., &amp; Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison. <em>Journal of Experimental Psychology: Human Perception and Performance, 46</em>(5), 443–457. https://doi.org/10.1037/xhp0000726</p>
+<p>McNutt, A., Kindlmann, G., &amp; Correll, M. (2020). <em>Surfacing visualization mirages</em>. arXiv:2001.02316.</p>
+<p>National Park Service. <em>Visitor Use Statistics</em>. U.S. Department of the Interior. https://www.nps.gov/subjects/socialscience/visitor-use-statistics.htm</p>
+<p>Zacks, J., &amp; Tversky, B. (1999). Bars and lines: A study of graphic communication. <em>Memory &amp; Cognition, 27</em>(6), 1073–1079.</p>
+</section>
+<section id="integrity-disclosure" class="level2">
+<h2 class="anchored" data-anchor-id="integrity-disclosure">Integrity Disclosure</h2>
+<p>I, Paige Morgan, confirm that my work was written soley by me and not with the assistance of AI :)</p>
 
 
 </section>
@@ -214,6 +433,19 @@ ul.task-list li input[type="checkbox"] {
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {

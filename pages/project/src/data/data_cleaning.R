@@ -30,29 +30,56 @@
 library(dplyr)
 library(here)
 
-################################################################################
+############################################################
+
 # read raw data with {here} for path management
-mtcars <- readRDS(here("pages", "project", "data", "mtcars.Rds"))
+park_raw <- readRDS(
+  here(
+    "pages",
+    "project",
+    "data",
+    "1980_2025_park_visits_irma_nps_gov.Rds"
+  )
+)
 
-################################################################################
+# look at data structure
+glimpse(park_raw)
+
+############################################################
+
 # clean data
-# if cleaning is not needed for your project, either:
-# (a) comment out the cleaning script and adjust path to read the raw file
-# (b) save the raw data as a cleaned version
 
-mtcars_cleaned <-
-  mtcars |>
-  # document step
-  filter(mpg < 22)
+park_cleaned <-
+  park_raw |>
+  select(
+    year,
+    month,
+    park,
+    unit_code,
+    park_type,
+    region,
+    state,
+    recreation_visits,
+    non_recreation_visits,
+    recreation_hours,
+    non_recreation_hours
+  )
 
-################################################################################
+############################################################
+
 # save cleaned data as .Rds file with {here} for path management
 
 saveRDS(
-  object = mtcars_cleaned,
-  file = here("pages", "project", "data", "cleaned", "mtcars_cleaned.Rds")
+  object = park_cleaned,
+  file = here(
+    "pages",
+    "project",
+    "data",
+    "cleaned",
+    "nps_visits_clean.Rds"
+  )
 )
 
+############################################################
 
-################################################################################
 # End of script

@@ -2,15 +2,11 @@
 title: "This is my now.qmd page title"
 ---
 
-This is a Quarto website.
+## Now
 
-## This is a header
+I am currently finishing my senior year at Claremont McKenna College, where I study Economics with a Data Science sequence. Right now, I am working on projects in data visualization and economics while also preparing for graduation in 2027.
 
-With content ... 
-
-### And a sub-header 
-
-And more content ... 
+I am also exploring full-time opportunities in business operations, product, healthcare, and technology. Outside of academics and career planning, I spend time working out, doing Pilates and yoga, and spending time with friends.
 
 
 [My Now page](now.qmd)

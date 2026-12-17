@@ -36,3 +36,20 @@ body, .navbar, h1, h2, h3, h4, h5, h6 {
   color: var(--nav-text);
   /* Height already set above, same for both modes */
 }
+
+/* Fix navbar in dark mode */
+.navbar {
+  background-color: #212529 !important;
+}
+
+.navbar .navbar-brand,
+.navbar .nav-link,
+.navbar .quarto-navigation-tool {
+  color: #f8f9fa !important;
+}
+
+.navbar .navbar-brand:hover,
+.navbar .nav-link:hover,
+.navbar .quarto-navigation-tool:hover {
+  color: #20c997 !important;
+}

@@ -19,6 +19,16 @@ source(
   )
 )
 
+source(
+  here(
+    "pages",
+    "project",
+    "src",
+    "functions",
+    "save_plot_as_png.R"
+  )
+)
+
 park_data <- readRDS(
   here(
     "pages",
@@ -30,11 +40,12 @@ park_data <- readRDS(
 )
 ```
 
+
 ## Exploring Visitation Across the National Park Service
 
-The National Park Service includes many different types of sites across the United States. These include national parks, historic sites, monuments, recreation areas, and more. This project looks at National Park Service visitor data from 1980 to 2025 to see how visitation has changed over time and how it differs across parks, regions, and park types
+The National Park Service includes many different types of sites across the United States, including national parks, historic sites, monuments, recreation areas, and more. This project uses NPS visitor data from 1980 to 2025 to explore how recreation visitation has changed over time and how it differs across sites, regions, and types of NPS locations. The goal is to get a broader picture of how people use the National Park Service instead of just focusing on the more well-known parks.
 
-I first look at overall visitation over time. Then I look more closely at which parks, regions, and types of sites receive the most visitors
+I start by looking at overall visitation over time and which NPS sites receive the most visitors. I then look more closely at differences across regions and site types, seasonal patterns, recreation hours, and how visitation is distributed across individual sites. Looking at the data in several different ways helps show the larger patterns and differences that could be missed by just looking at overall totals.
 
 
 ## How Has National Park Visitation Changed Over Time?
@@ -42,7 +53,8 @@ I first look at overall visitation over time. Then I look more closely at which 
 ```{r}
 #| include: false
 
-annual_visits <- park_data |>
+annual_visits <-
+  park_data |>
   group_by(year) |>
   summarize(
     total_recreation_visits = sum(
@@ -51,7 +63,8 @@ annual_visits <- park_data |>
     )
   )
 
-annual_visits_plot <- annual_visits |>
+annual_visits_plot <-
+  annual_visits |>
   ggplot(
     mapping = aes(
       x = year,
@@ -61,35 +74,41 @@ annual_visits_plot <- annual_visits |>
   geom_line(
     linewidth = 1
   ) +
+  scale_y_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
   labs(
-    title = "Total National Park Service Recreation Visits, 1980–2025",
+    title = "National Park Service Visitation Has Changed Over Time",
+    subtitle = "Total annual recreation visits across NPS sites, 1980–2025",
     x = "Year",
-    y = "Recreation Visits"
-  )
+    y = "Recreation Visits",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
 
-ggsave(
-  filename = here(
-    "pages",
-    "project",
-    "figs",
-    "annual_visits.png"
-  ),
-  plot = annual_visits_plot,
-  width = 9,
-  height = 5
+save_plot_as_png(
+  user_name = "project",
+  file_name = "annual_visits.png",
+  plot = annual_visits_plot
 )
 ```
 ![](/pages/project/figs/annual_visits.png){width="100%" fig-alt="Line chart showing total annual recreation visits across National Park Service units from 1980 through 2025."}
 
-This graph shows total recreation visits across the National Park Service for each year. It gives an overall picture of how visitation has changed from 1980 to 2025
+This graph shows total recreation visits across the National Park Service from 1980 to 2025. Overall, visitation has gone up over time, but it doesn't increase every single year. The biggest change is the large drop in 2020, which is then followed by visitation increasing again in the next few years. That drop could be related to major changes in travel and access to NPS sites during that time. Overall, the graph shows that NPS visitation has generally increased over time, even though there have been some periods of decline.
+
+Zacks and Tversky (1999) explain that line charts are especially useful for showing trends and changes over time. They argue that lines connect separate values, which makes increases, decreases, and slopes easier for people to notice. I used a line chart because I wanted the overall direction of visitation and the major changes in the pattern to be easy to follow.
 
 
-## Which Parks Receive the Most Visitors?
+## Which NPS Sites Receive the Most Visitors?
 
 ```{r}
 #| include: false
 
-park_visits_2025 <- park_data |>
+park_visits_2025 <-
+  park_data |>
   filter(year == 2025) |>
   group_by(park) |>
   summarize(
@@ -98,12 +117,19 @@ park_visits_2025 <- park_data |>
       na.rm = TRUE
     )
   ) |>
-  arrange(desc(total_recreation_visits))
+  filter(
+    total_recreation_visits >= 8000000
+  ) |>
+  mutate(
+    park = forcats::fct_reorder(
+      .f = park,
+      .x = total_recreation_visits,
+      .desc = FALSE
+    )
+  )
 
-top_parks_2025 <- park_visits_2025 |>
-  slice_head(n = 10)
-
-top_parks_plot <- top_parks_2025 |>
+top_parks_plot <-
+  park_visits_2025 |>
   ggplot(
     mapping = aes(
       x = reorder(
@@ -113,29 +139,36 @@ top_parks_plot <- top_parks_2025 |>
       y = total_recreation_visits
     )
   ) +
-  geom_col() +
+  geom_col(
+    width = 0.7
+  ) +
   coord_flip() +
+  scale_y_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
   labs(
-    title = "10 Most Visited NPS Units in 2025",
-    x = "Park",
-    y = "Recreation Visits"
-  )
+    title = "The Most Visited NPS Sites in 2025",
+    subtitle = "Sites with at least 8 million recreation visits",
+    x = "NPS Site",
+    y = "Recreation Visits",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
 
-ggsave(
-  filename = here(
-    "pages",
-    "project",
-    "figs",
-    "top_parks_2025.png"
-  ),
-  plot = top_parks_plot,
-  width = 9,
-  height = 6
+save_plot_as_png(
+  user_name = "project",
+  file_name = "most_visited_sites_2025.png",
+  plot = top_parks_plot
 )
 ```
-![](/pages/project/figs/top_parks_2025.png){width="100%" fig-alt="Horizontal bar chart ranking the ten National Park Service units with the highest recreation visitation in 2025."}
+![](/pages/project/figs/most_visited_sites_2025.png){width="100%" fig-alt="Horizontal bar chart showing National Park Service sites with at least eight million recreation visits in 2025."}
 
-This graph shows the 10 most visited National Park Service sites in 2025. It helps show which individual parks and sites receive the most visitors compared with others
+This graph shows the NPS sites that had at least 8 million recreation visits in 2025. Blue Ridge Parkway had the most visits, with Golden Gate National Recreation Area and Great Smoky Mountains National Park following after. One thing that stands out is that the busiest NPS sites aren't all sites that are officially classified as national parks. Their high visitation could be related to things like location, accessibility, nearby population, or how easy they are to include in a trip. Overall, the graph shows that a small number of NPS locations have very high levels of visitation.
+
+Fygenson et al. (2024) show that the way bars are arranged can affect which message stands out to the viewer. Specifically, ordering bars by value makes ranking messages easier to notice rather than leaving the categories in a less meaningful order. I ordered the sites by visitation so the reader can immediately see which locations received the most visitors.
 
 
 ## How Does Visitation Differ Across Regions?
@@ -143,7 +176,8 @@ This graph shows the 10 most visited National Park Service sites in 2025. It hel
 ```{r}
 #| include: false
 
-regional_visits_2025 <- park_data |>
+regional_visits_2025 <-
+  park_data |>
   filter(year == 2025) |>
   group_by(region) |>
   summarize(
@@ -152,94 +186,512 @@ regional_visits_2025 <- park_data |>
       na.rm = TRUE
     )
   ) |>
-  arrange(total_recreation_visits)
+  mutate(
+    region = forcats::fct_reorder(
+      .f = region,
+      .x = total_recreation_visits,
+      .desc = FALSE
+    )
+  )
 
-regional_visits_plot <- regional_visits_2025 |>
+regional_visits_plot <-
+  regional_visits_2025 |>
   ggplot(
     mapping = aes(
       x = total_recreation_visits,
-      y = reorder(
-        region,
-        total_recreation_visits
-      )
+      y = region
     )
   ) +
   geom_point(
     size = 3
   ) +
+  scale_x_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
   labs(
-    title = "Recreation Visitation by NPS Region in 2025",
+    title = "Recreation Visitation Differs Across NPS Regions",
+    subtitle = "Total recreation visits by region in 2025",
     x = "Recreation Visits",
-    y = "Region"
-  )
+    y = "Region",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
 
-ggsave(
-  filename = here(
-    "pages",
-    "project",
-    "figs",
-    "regional_visits_2025.png"
-  ),
-  plot = regional_visits_plot,
-  width = 9,
-  height = 5
+save_plot_as_png(
+  user_name = "project",
+  file_name = "regional_visits_2025.png",
+  plot = regional_visits_plot
 )
 ```
 ![](/pages/project/figs/regional_visits_2025.png){width="100%" fig-alt="Dot plot comparing total recreation visits across National Park Service regions in 2025."}
 
-This graph compares recreation visits across National Park Service regions in 2025. It shows how visitation is spread across different parts of the country
+This graph compares total recreation visits across NPS regions in 2025. The Southeast had the most visits, while Alaska had the fewest by a large amount. Some of the regions in the middle are a lot closer together, so the differences aren't equally large across every region. These patterns could be related to differences in the number or type of NPS sites in each region, in addition to things like population, tourism, and accessibility. Overall, visitation clearly isn't spread evenly across NPS regions.
+
+Matlen et al. (2020) found that visual comparisons are easier and more accurate when the things being compared are directly aligned. Their main idea is that readers shouldn't have to mentally move or rearrange values in order to compare them. I used points on the same horizontal scale so the regional totals are directly aligned and easier to compare.
 
 
-## How Does Visitation Differ Across Types of NPS Sites?
+## How Does Visitation Vary Across Park Types?
 
 ```{r}
 #| include: false
 
-park_type_visits_2025 <- park_data |>
+park_type_visits_2025 <-
+  park_data |>
   filter(year == 2025) |>
-  group_by(park_type) |>
+  group_by(
+    park,
+    park_type
+  ) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  )
+
+park_type_visits_plot <-
+  park_type_visits_2025 |>
+  ggplot(
+    mapping = aes(
+      x = park_type,
+      y = total_recreation_visits
+    )
+  ) +
+  geom_boxplot() +
+  coord_flip() +
+  scale_y_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
+  labs(
+    title = "Visitation Varies Across Types of NPS Sites",
+    subtitle = "Distribution of recreation visits across NPS site types in 2025",
+    x = "NPS Site Type",
+    y = "Recreation Visits",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  user_name = "project",
+  file_name = "park_type_visits_2025.png",
+  plot = park_type_visits_plot
+)
+```
+![](/pages/project/figs/park_type_visits_2025.png){width="100%" fig-alt="Boxplots comparing the distribution of recreation visits across different types of National Park Service sites in 2025."}
+
+This graph shows how recreation visitation varies across different types of NPS sites. Some site types have a wider range of visitation than others, and there are also several values that are unusually high. This shows that even sites in the same category can have very different numbers of visitors. Those differences could be related to the size, location, accessibility, or popularity of individual sites. Because of this variation, one average for each site type wouldn't explain the whole story.
+
+McNutt et al. (2020) explain that visualizations can become misleading when aggregates and summary statistics hide important features of the underlying data. They specifically discuss how outliers and variation can have a large effect on aggregates and may change the reader's conclusion from the data. I used boxplots so the reader can see the spread and unusual values within each site type instead of just seeing one average.
+
+
+## When Do People Visit Different NPS Regions?
+
+```{r}
+#| include: false
+
+monthly_region_visits <-
+  park_data |>
+  filter(year == 2025) |>
+  group_by(
+    region,
+    month
+  ) |>
+  summarize(
+    monthly_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  ) |>
+  group_by(region) |>
+  mutate(
+    pct_region_visits = (
+      monthly_visits /
+        sum(monthly_visits)
+    ) * 100
+  )
+
+monthly_region_plot <-
+  monthly_region_visits |>
+  ggplot(
+    mapping = aes(
+      x = month,
+      y = region,
+      fill = pct_region_visits
+    )
+  ) +
+  geom_tile() +
+  scale_fill_viridis_c(
+    option = "magma",
+    direction = -1
+  ) +
+  scale_x_continuous(
+    breaks = 1:12
+  ) +
+  labs(
+    title = "Visitation Changes Across the Year",
+    subtitle = "Monthly share of each region's recreation visits in 2025",
+    x = "Month",
+    y = "Region",
+    fill = "Percent of\nAnnual Visits",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  user_name = "project",
+  file_name = "monthly_region_visits.png",
+  plot = monthly_region_plot
+)
+```
+![](/pages/project/figs/monthly_region_visits.png){width="100%" fig-alt="Heatmap showing the monthly share of annual recreation visits across National Park Service regions in 2025."}
+
+This graph shows how each region's annual recreation visits are spread out across the months of 2025. Alaska shows the strongest seasonal pattern, with more of its visits happening during the summer. The Midwest, Intermountain, and Northeast also get busier during the summer, while other regions have visitation that's more spread out over the year. These patterns could be related to things like weather, school breaks, daylight, or when certain places are easiest to visit. Overall, seasonal variation seems to matter more in some regions compared to others.
+
+Liu and Heer (2018) explain that the colormap used in a visualization can affect how easily people can tell numerical values apart. They focus on perceptually uniform color scales, where the color differences are designed to reflect differences in the data more clearly, and they also point out problems with less effective color schemes like rainbow scales. They found that viridis performed especially well for comparing "quantitative values", while magma is another perceptually designed colormap that has similar goals. I chose magma because of its stronger light-to-dark contrast that made the seasonal patterns stand out more in this heatmap, though still following the general design ideas discussed in the reading. I used a continuous quantitative color scale so differences in monthly visitation shares are shown more visibly and the seasonal patterns are easier to compare.
+
+## How Has Visitation Changed Across NPS Regions?
+
+```{r}
+#| include: false
+
+regional_trends <-
+  park_data |>
+  group_by(
+    year,
+    region
+  ) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  )
+
+regional_trends_plot <-
+  regional_trends |>
+  ggplot(
+    mapping = aes(
+      x = year,
+      y = total_recreation_visits
+    )
+  ) +
+  geom_line(
+    linewidth = 0.8
+  ) +
+  facet_wrap(
+    facets = vars(region),
+    scales = "free_y"
+  ) +
+  scale_y_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
+  labs(
+    title = "Visitation Trends Differ Across NPS Regions",
+    subtitle = "Annual recreation visits by region, 1980–2025",
+    x = "Year",
+    y = "Recreation Visits",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  user_name = "project",
+  file_name = "regional_trends.png",
+  plot = regional_trends_plot
+)
+```
+![](/pages/project/figs/regional_trends.png){width="100%" fig-alt="Faceted line charts showing annual recreation visitation across National Park Service regions from 1980 through 2025."}
+
+This graph shows how recreation visitation has changed over time within each NPS region. The regions don't all follow the exact same pattern, but the large drop around 2020 is seen across all of them. Some regions show clearer long-term growth, while others have more ups and downs over the years. These differences could reflect regional changes in tourism, accessibility, or other factors that affect where people choose to visit. Each panel has its own y-axis range, so the graph is more useful for looking at how visitation changes within each region rather than comparing the line heights across regions.
+
+Zacks and Tversky (1999) argue that line charts support trend-based messages because connected values make direction and slope easier to see. Their experiments found that people are more likely to describe line graphs in terms of things increasing, decreasing, rising, or falling. I used separate line charts for each region so the reader can follow each trend over time without having too many overlapping lines.
+
+
+## Are More Visits Related to More Recreation Hours?
+
+```{r}
+#| include: false
+
+park_hours_2025 <-
+  park_data |>
+  filter(year == 2025) |>
+  group_by(park) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    ),
+    total_recreation_hours = sum(
+      recreation_hours,
+      na.rm = TRUE
+    )
+  )
+
+visits_hours_plot <-
+  park_hours_2025 |>
+  ggplot(
+    mapping = aes(
+      x = total_recreation_hours,
+      y = total_recreation_visits
+    )
+  ) +
+  geom_point(
+    size = 2,
+    alpha = 0.5
+  ) +
+  scale_x_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
+  scale_y_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
+  labs(
+    title = "Recreation Visits and Recreation Hours Are Related",
+    subtitle = "Each point represents one NPS site in 2025",
+    x = "Recreation Hours",
+    y = "Recreation Visits",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  user_name = "project",
+  file_name = "visits_recreation_hours.png",
+  plot = visits_hours_plot
+)
+```
+![](/pages/project/figs/visits_recreation_hours.png){width="100%" fig-alt="Scatterplot comparing total recreation hours and recreation visits for National Park Service sites in 2025."}
+
+This graph compares recreation visits and recreation hours for NPS sites in 2025. In general, sites with more recreation hours also have more visits, so the two variables seem to be positively related. However, the relationship isn't necessarily perfect, and several sites look pretty different from the main group. This could mean that visitors spend different amounts of time at different types of sites, even when the sites have a similar number of visits. The large cluster around the lower-left also shows that a lot od NPS sites have relatively low values for both measures.
+
+Heer and Bostock (2010) study how different visual encodings affect how accurately people can compare quantitative values. Their results support position on a common scale as an effective encoding, which performs better than less accurate encodings like length, angle, or area in many comparison tasks. A scatterplot works well here because recreation visits and recreation hours are represented by position, which makes the relationship between the two variables easier to notice.
+
+
+## How Is Visitation Distributed Across NPS Sites?
+
+```{r}
+#| include: false
+
+park_visits_distribution <-
+  park_data |>
+  filter(year == 2025) |>
+  group_by(park) |>
+  summarize(
+    total_recreation_visits = sum(
+      recreation_visits,
+      na.rm = TRUE
+    )
+  )
+
+visitation_distribution_plot <-
+  park_visits_distribution |>
+  ggplot(
+    mapping = aes(
+      x = total_recreation_visits
+    )
+  ) +
+  geom_histogram() +
+  scale_x_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
+  labs(
+    title = "Most NPS Sites Receive Lower Levels of Visitation",
+    subtitle = "Distribution of annual recreation visits across NPS sites in 2025",
+    x = "Recreation Visits",
+    y = "Number of NPS Sites",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  user_name = "project",
+  file_name = "visitation_distribution.png",
+  plot = visitation_distribution_plot
+)
+```
+![](/pages/project/figs/visitation_distribution.png){width="100%" fig-alt="Histogram showing the distribution of annual recreation visits across National Park Service sites in 2025."}
+
+This graph shows how annual recreation visitation is distributed across NPS sites in 2025. Most NPS sites have lower levels of visitation, while only a few have extremely high numbers of visitors. This means that the busiest NPS sites are very different from what an average site looks like. Those differences could come from things like popularity, location, accessibility, or the type of experience a site offers. Overall, visitation is very uneven across the NPS system instead of being spread out evenly across sites.
+
+McNutt et al. (2020) argue that visualizations can give a misleading picture when important parts of the underlying distribution are hidden. They point out that extreme values and differences in variation can have a large effect on summary statistics and the conclusions people draw from them. I used a histogram so the full shape of the distribution is visible and the small number of extremely busy sites isn't hidden inside one overall average.
+
+
+## How Has the Regional Share of NPS Visitation Changed Since 2015??
+
+```{r}
+#| include: false
+
+regional_share <-
+  park_data |>
+  filter(year >= 2015) |>
+  group_by(
+    year,
+    region
+  ) |>
   summarize(
     total_recreation_visits = sum(
       recreation_visits,
       na.rm = TRUE
     )
   ) |>
-  arrange(total_recreation_visits)
-
-park_type_visits_plot <- park_type_visits_2025 |>
-  ggplot(
-    mapping = aes(
-      x = total_recreation_visits,
-      y = reorder(
-        park_type,
-        total_recreation_visits
-      )
-    )
-  ) +
-  geom_point(
-    size = 3
-  ) +
-  labs(
-    title = "Recreation Visitation by NPS Unit Type in 2025",
-    x = "Recreation Visits",
-    y = "Park Type"
+  group_by(year) |>
+  mutate(
+    pct_recreation_visits = (
+      total_recreation_visits /
+        sum(total_recreation_visits)
+    ) * 100
   )
 
-ggsave(
-  filename = here(
-    "pages",
-    "project",
-    "figs",
-    "park_type_visits_2025.png"
-  ),
-  plot = park_type_visits_plot,
-  width = 9,
-  height = 6
+regional_share_plot <-
+  regional_share |>
+  ggplot(
+    mapping = aes(
+      x = year,
+      y = pct_recreation_visits,
+      fill = region
+    )
+  ) +
+  geom_col() +
+  scale_x_continuous(
+    breaks = 2015:2025
+  ) +
+  labs(
+    title = "Regional Shares of NPS Visitation Are Mostly Stable Over Time",
+    subtitle = "Share of total recreation visits by region, 2015–2025",
+    x = "Year",
+    y = "Share of Recreation Visits (%)",
+    fill = "Region",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  user_name = "project",
+  file_name = "regional_share.png",
+  plot = regional_share_plot
 )
 ```
-![](/pages/project/figs/park_type_visits_2025.png){width="100%" fig-alt="Dot plot comparing total recreation visits across different National Park Service unit types in 2025."}
+![](/pages/project/figs/regional_share.png){width="100%" fig-alt="Stacked bar chart showing the share of National Park Service recreation visits by region from 2015 through 2025."}
 
-The National Park Service includes more than just national parks. This graph compares visitation across different types of National Park Service sites in 2025
+This graph shows what percentage of total NPS recreation visits came from each region between 2015 and 2025. For most years, each region makes up a similar share of total NPS visitation, which suggests that these regional patterns stay relatively consistent over time. The year 2020 stands out because the share of visits across regions changes more noticeably than in the years before and after. One possible explanation is that regions could've been affected differently by changes in travel, park access, or visitor behavior during that period. After 2020, the shares move closer to the pattern that is seen in the other years.
 
-## Next Steps
+Fygenson et al. (2024) show that the arrangement of marks can make certain messages more obvious, including ranking, grouping, and part-to-whole relationships. They connect "partitioning" with "part-to-whole judgments", which is why stacked bars work well when the goal is to show how separate groups make up one total. I used stacked percentages because I want the reader to focus on how each region contributes to total NPS visitation in each year.
+
+
+## How Is Non-Recreation Visitation Distributed Across NPS Sites?
+
+```{r}
+#| include: false
+
+non_recreation_distribution <-
+  park_data |>
+  filter(year == 2025) |>
+  group_by(park) |>
+  summarize(
+    total_non_recreation_visits = sum(
+      non_recreation_visits,
+      na.rm = TRUE
+    )
+  )
+
+non_recreation_plot <-
+  non_recreation_distribution |>
+  ggplot(
+    mapping = aes(
+      x = total_non_recreation_visits
+    )
+  ) +
+  geom_histogram() +
+  scale_x_continuous(
+    labels = scales::label_number(
+      scale = 1e-6,
+      suffix = "M"
+    )
+  ) +
+  labs(
+    title = "Non-Recreation Visitation Also Varies Across NPS Sites",
+    subtitle = "Distribution of annual non-recreation visits across NPS sites in 2025",
+    x = "Non-Recreation Visits",
+    y = "Number of NPS Sites",
+    caption = "Source: National Park Service Visitor Use Statistics"
+  ) +
+  theme_minimal()
+
+save_plot_as_png(
+  user_name = "project",
+  file_name = "non_recreation_distribution.png",
+  plot = non_recreation_plot
+)
+```
+![](/pages/project/figs/non_recreation_distribution.png){width="100%" fig-alt="Histogram showing the distribution of annual non-recreation visits across National Park Service sites in 2025."}
+
+This graph shows how non-recreation visitation is distributed across NPS sites in 2025. Most sites have very low levels of non-recreation visitation, while only a few sites have significantly higher values. This creates a long right tail in the distribution, which shows that a small number of NPS sites have much higher non-recreation visitation than the rest. One possible reason is that certain sites may have roads, transportation routes, local traffic, or other uses that have people come through without a recreation visit. Because of these very high values, one overall average probably wouldn't describe a typical NPS site very well.
+
+McNutt et al. (2020) explain that relying too much on averages or other aggregates can hide outliers and important differences in the original data. Their larger argument is that viewers should be able to notice when a conclusion depends heavily on a small number of unusual observations. I used a histogram so the full distribution is visible and it's clear that a few sites have much higher non-recreation visitation than most.
+
+
+## Summary
+
+Overall, National Park Service visitation varies a lot depending on the site, region, and type of NPS location. Visitation has generally increased over time, although there are some very noticeable changes, such as the sharp drop around 2020. The regional graphs also show that different parts of the country don't follow the exact same patterns.
+
+Looking at the data in different ways shows more than just which sites are the busiest. Some regions have stronger seasonal patterns than others, and visitation isn't evenly spread out across individual NPS sites. A relatively small number of sites have extremely high levels of visitation, compared to most sites that have a lot less. Recreation visits and recreation hours also seem to be related, but the relationship isn't the same for every site.
+
+Together, the visualizations show that there isn't just one simple pattern that describes NPS visitation. Visitor activity changes depending on where a site is, what type of site it is, and when people visit. Looking at the data from several different perspectives gives a better picture of how people use National Park Service sites.
+
+
+## Course Code Connections
+
+The code in this project mostly builds off of the same R and ggplot2 techniques we used in class exercises, activities, and lecture examples.
+
+- Plot 1: Overall visitation over time — Uses the basic ggplot2 layering structure from class; uses continuous-scale formatting from Exercise 05.
+- Plot 2: Most visited NPS sites — Uses `geom_col()`, `coord_flip()`, and scale formatting from Exercise 05; uses `mutate()` with `forcats::fct_reorder()` to order the sites, which follows the factor-ordering example from Exercise 06.
+- Plot 3: Visitation by region — Uses `geom_point()` and `forcats::fct_reorder()` based on the point-plot and ordering examples from Exercise 06.
+- Plot 4: Visitation by NPS site type — Uses `geom_boxplot()` based on the class activity where we looked at distributions and outliers.
+- Plot 5: Monthly visitation by region — Uses `geom_tile()` and `scale_fill_viridis_c()` based on the heatmap and colormap examples from class.
+- Plot 6: Regional visitation over time — Uses `geom_line()` and `facet_wrap()` based on the faceting work from Exercise 04.
+- Plot 7: Recreation visits and recreation hours — Uses `geom_point()`, point size, and `alpha` based on the scatterplot and overplotting work from Exercise 04.
+- Plot 8: Distribution of recreation visitation — Uses `geom_histogram()` based on the distribution activity we did in class.
+- Plot 9: Regional share of visitation — Uses stacked bars and percentages based on the part-to-whole work from Exercise 05 and the stacked-bar activity from class.
+- Plot 10: Distribution of non-recreation visitation — Uses `geom_histogram()` based on the same distribution activity from class.
+- Other: I  used the `save_plot_as_png()` helper function from our class exercises to save the figures for the website.
+
+
+## References
+
+Fygenson, R., Franconeri, S., & Bertini, E. (2024). *The arrangement of marks impacts afforded messages: Ordering, partitioning, spacing, and coloring in bar charts*. IEEE Transactions on Visualization and Computer Graphics. https://doi.org/10.1109/TVCG.2023.3326590
+
+Heer, J., & Bostock, M. (2010). *Crowdsourcing graphical perception: Using Mechanical Turk to assess visualization design*. CHI 2010.
+
+Liu, Y., & Heer, J. (2018). *Somewhere over the rainbow: An empirical assessment of quantitative colormaps*. CHI 2018. https://doi.org/10.1145/3173574.3174172
+
+Matlen, B. J., Gentner, D., & Franconeri, S. L. (2020). Spatial alignment facilitates visual comparison. *Journal of Experimental Psychology: Human Perception and Performance, 46*(5), 443–457. https://doi.org/10.1037/xhp0000726
+
+McNutt, A., Kindlmann, G., & Correll, M. (2020). *Surfacing visualization mirages*. arXiv:2001.02316.
+
+National Park Service. *Visitor Use Statistics*. U.S. Department of the Interior. https://www.nps.gov/subjects/socialscience/visitor-use-statistics.htm
+
+Zacks, J., & Tversky, B. (1999). Bars and lines: A study of graphic communication. *Memory & Cognition, 27*(6), 1073–1079.
+
+
+## Integrity Disclosure
+
+I, Paige Morgan, confirm that my work was written soley by me and not with the assistance of AI :) 
 
